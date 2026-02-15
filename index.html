@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BMI va kunlik kaloriya kalkulyatori — sog'lom hayot uchun professional vosita. O'zbek tilida.">
+    <title>💪 Salomatlik Kalkulyatori — BMI & Kaloriya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ══════════ Animated Background Particles ══════════ -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- ══════════ Floating Orbs ══════════ -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+
+    <!-- ══════════ Main Container ══════════ -->
+    <div class="app-container">
+
+        <!-- ══════════ HEADER ══════════ -->
+        <header class="hero" id="hero">
+            <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                <span>Sog'lom hayot boshlanadi</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-icon">💪</span>
+                <span class="gradient-text">Salomatlik</span>
+                <span class="gradient-text-alt">Kalkulyatori</span>
+            </h1>
+            <p class="hero-desc">BMI indeksini hisoblang, kunlik kaloriya ehtiyojingizni bilib oling va sog'lom hayot sari qadam tashlang!</p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-num" data-count="4">0</span>
+                    <span class="hero-stat-label">Hisoblash turi</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="hero-stat-num" data-count="100">0</span><span style="color:#2dd4bf;font-weight:800;">%</span>
+                    <span class="hero-stat-label">Aniqlik</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="hero-stat-num" data-count="5">0</span>
+                    <span class="hero-stat-label">Faollik darajasi</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ══════════ INPUT SECTION ══════════ -->
+        <section class="input-section" id="inputSection">
+            <div class="section-header">
+                <div class="section-icon">📋</div>
+                <h2>Ma'lumotlaringiz</h2>
+                <p>Quyidagi ma'lumotlarni kiriting va natijalarni ko'ring</p>
+            </div>
+
+            <div class="input-grid">
+                <!-- Gender -->
+                <div class="input-card glass-card" data-aos="fade-up">
+                    <div class="input-label">👤 Jinsingiz</div>
+                    <div class="gender-toggle">
+                        <button class="gender-btn active" data-gender="Erkak" id="genderMale">
+                            <span class="gender-icon">🧔</span>
+                            <span>Erkak</span>
+                        </button>
+                        <button class="gender-btn" data-gender="Ayol" id="genderFemale">
+                            <span class="gender-icon">👩</span>
+                            <span>Ayol</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Height -->
+                <div class="input-card glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="input-label">📏 Bo'yingiz</div>
+                    <div class="range-container">
+                        <input type="range" id="boyInput" class="custom-range" min="100" max="250" value="170">
+                        <div class="range-value-display">
+                            <span class="range-val" id="boyVal">170</span>
+                            <span class="range-unit">cm</span>
+                        </div>
+                        <div class="range-limits">
+                            <span>100 cm</span>
+                            <span>250 cm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weight -->
+                <div class="input-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="input-label">⚖️ Vazningiz</div>
+                    <div class="weight-input-wrap">
+                        <button class="weight-btn" id="weightMinus">−</button>
+                        <div class="weight-display">
+                            <input type="number" id="vaznInput" value="70" min="20" max="300" step="0.5">
+                            <span class="weight-unit">kg</span>
+                        </div>
+                        <button class="weight-btn" id="weightPlus">+</button>
+                    </div>
+                </div>
+
+                <!-- Age -->
+                <div class="input-card glass-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="input-label">🎂 Yoshingiz</div>
+                    <div class="range-container">
+                        <input type="range" id="yoshInput" class="custom-range" min="10" max="100" value="25">
+                        <div class="range-value-display">
+                            <span class="range-val" id="yoshVal">25</span>
+                            <span class="range-unit">yosh</span>
+                        </div>
+                        <div class="range-limits">
+                            <span>10</span>
+                            <span>100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity -->
+                <div class="input-card glass-card input-card-wide" data-aos="fade-up" data-aos-delay="400">
+                    <div class="input-label">🔥 Faollik darajangiz</div>
+                    <div class="activity-options" id="activityOptions">
+                        <button class="activity-btn active" data-val="1.2">
+                            <span class="activity-emoji">🛋️</span>
+                            <span class="activity-name">Kam harakatli</span>
+                            <span class="activity-detail">Mashq yo'q</span>
+                        </button>
+                        <button class="activity-btn" data-val="1.375">
+                            <span class="activity-emoji">🚶</span>
+                            <span class="activity-name">Yengil faol</span>
+                            <span class="activity-detail">Haftada 1-3 kun</span>
+                        </button>
+                        <button class="activity-btn" data-val="1.55">
+                            <span class="activity-emoji">🏃</span>
+                            <span class="activity-name">O'rtacha faol</span>
+                            <span class="activity-detail">Haftada 3-5 kun</span>
+                        </button>
+                        <button class="activity-btn" data-val="1.725">
+                            <span class="activity-emoji">💪</span>
+                            <span class="activity-name">Juda faol</span>
+                            <span class="activity-detail">Haftada 6-7 kun</span>
+                        </button>
+                        <button class="activity-btn" data-val="1.9">
+                            <span class="activity-emoji">🏆</span>
+                            <span class="activity-name">Sportchi</span>
+                            <span class="activity-detail">Kuniga 2 marta</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calculate Button -->
+            <div class="calc-btn-wrap">
+                <button class="calc-btn" id="calcBtn">
+                    <span class="calc-btn-icon">🧮</span>
+                    <span class="calc-btn-text">Hisoblash</span>
+                    <span class="calc-btn-glow"></span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ══════════ RESULTS SECTION ══════════ -->
+        <section class="results-section hidden" id="resultsSection">
+
+            <!-- BMI Gauge -->
+            <div class="bmi-hero-card glass-card" id="bmiHeroCard">
+                <div class="bmi-hero-left">
+                    <div class="section-icon-sm">📊</div>
+                    <h3>BMI Indeksingiz</h3>
+                    <div class="bmi-big-number" id="bmiNumber">0.0</div>
+                    <div class="bmi-badge" id="bmiBadge">
+                        <span class="bmi-badge-dot" id="bmiBadgeDot"></span>
+                        <span id="bmiBadgeText">—</span>
+                    </div>
+                    <p class="bmi-advice" id="bmiAdvice"></p>
+                </div>
+                <div class="bmi-hero-right">
+                    <svg class="bmi-gauge" viewBox="0 0 300 180" id="bmiGaugeSVG">
+                        <!-- Gauge arcs will be drawn by JS -->
+                    </svg>
+                    <div class="bmi-gauge-labels">
+                        <span style="color:#38bdf8">Ozg'in</span>
+                        <span style="color:#34d399">Normal</span>
+                        <span style="color:#fbbf24">Ortiqcha</span>
+                        <span style="color:#f87171">Semirish</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats grid -->
+            <div class="stats-grid">
+                <div class="stat-card glass-card" data-aos="zoom-in">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-label">Kunlik Kaloriya</div>
+                    <div class="stat-value" id="statKaloriya">0</div>
+                    <div class="stat-sub">kkal / kun</div>
+                    <div class="stat-bar-wrap">
+                        <div class="stat-bar" id="statKaloriyaBar" style="width:0%"></div>
+                    </div>
+                </div>
+                <div class="stat-card glass-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-label">Bazal Metabolizm</div>
+                    <div class="stat-value" id="statBMR">0</div>
+                    <div class="stat-sub">BMR kkal</div>
+                    <div class="stat-bar-wrap">
+                        <div class="stat-bar stat-bar-cyan" id="statBMRBar" style="width:0%"></div>
+                    </div>
+                </div>
+                <div class="stat-card glass-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="stat-icon">⚖️</div>
+                    <div class="stat-label">Ideal Vazn Oralig'i</div>
+                    <div class="stat-value" id="statIdeal">0 – 0</div>
+                    <div class="stat-sub">kg</div>
+                    <div class="stat-bar-wrap">
+                        <div class="stat-bar stat-bar-emerald" id="statIdealBar" style="width:0%"></div>
+                    </div>
+                </div>
+                <div class="stat-card glass-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="stat-icon">💧</div>
+                    <div class="stat-label">Kunlik Suv Me'yori</div>
+                    <div class="stat-value" id="statSuv">0</div>
+                    <div class="stat-sub">litr</div>
+                    <div class="stat-bar-wrap">
+                        <div class="stat-bar stat-bar-blue" id="statSuvBar" style="width:0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BMI Scale Bar -->
+            <div class="bmi-scale-card glass-card">
+                <h4>📈 BMI Shkala</h4>
+                <div class="bmi-scale">
+                    <div class="bmi-scale-track">
+                        <div class="bmi-zone zone-under"></div>
+                        <div class="bmi-zone zone-normal"></div>
+                        <div class="bmi-zone zone-over"></div>
+                        <div class="bmi-zone zone-obese"></div>
+                        <div class="bmi-scale-pointer" id="bmiPointer"></div>
+                    </div>
+                    <div class="bmi-scale-nums">
+                        <span>10</span><span>18.5</span><span>25</span><span>30</span><span>45</span>
+                    </div>
+                    <div class="bmi-scale-labels">
+                        <span style="color:#38bdf8">Ozg'in</span>
+                        <span style="color:#34d399">Normal</span>
+                        <span style="color:#fbbf24">Ortiqcha</span>
+                        <span style="color:#f87171">Semirish</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Macro Split -->
+            <div class="macro-section">
+                <div class="section-header">
+                    <div class="section-icon">🍽️</div>
+                    <h2>Makro Taqsimot</h2>
+                    <p>Kunlik tavsiya etiladigan oziq-ovqat tarkibi</p>
+                </div>
+                <div class="macro-grid">
+                    <div class="macro-card glass-card" data-aos="flip-up">
+                        <div class="macro-ring-wrap">
+                            <svg class="macro-ring" viewBox="0 0 120 120">
+                                <circle class="macro-ring-bg" cx="60" cy="60" r="52"/>
+                                <circle class="macro-ring-fill macro-protein" cx="60" cy="60" r="52" id="proteinRing"/>
+                            </svg>
+                            <span class="macro-ring-val" id="proteinVal">0g</span>
+                        </div>
+                        <div class="macro-name">🥩 Oqsillar</div>
+                        <div class="macro-pct">30%</div>
+                    </div>
+                    <div class="macro-card glass-card" data-aos="flip-up" data-aos-delay="100">
+                        <div class="macro-ring-wrap">
+                            <svg class="macro-ring" viewBox="0 0 120 120">
+                                <circle class="macro-ring-bg" cx="60" cy="60" r="52"/>
+                                <circle class="macro-ring-fill macro-fat" cx="60" cy="60" r="52" id="fatRing"/>
+                            </svg>
+                            <span class="macro-ring-val" id="fatVal">0g</span>
+                        </div>
+                        <div class="macro-name">🧈 Yog'lar</div>
+                        <div class="macro-pct">25%</div>
+                    </div>
+                    <div class="macro-card glass-card" data-aos="flip-up" data-aos-delay="200">
+                        <div class="macro-ring-wrap">
+                            <svg class="macro-ring" viewBox="0 0 120 120">
+                                <circle class="macro-ring-bg" cx="60" cy="60" r="52"/>
+                                <circle class="macro-ring-fill macro-carb" cx="60" cy="60" r="52" id="carbRing"/>
+                            </svg>
+                            <span class="macro-ring-val" id="carbVal">0g</span>
+                        </div>
+                        <div class="macro-name">🍞 Uglevodlar</div>
+                        <div class="macro-pct">45%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Motivation -->
+            <div class="motivation-card glass-card" id="motivationCard">
+                <div class="motivation-icon">💡</div>
+                <div>
+                    <div class="motivation-title">Maslahat</div>
+                    <p class="motivation-text" id="motivationText"></p>
+                </div>
+            </div>
+
+            <!-- Vazn maqsadi -->
+            <div class="goal-card glass-card" id="goalCard">
+                <div class="goal-icon" id="goalIcon">📉</div>
+                <div>
+                    <div class="goal-title" id="goalTitle">Vazn maqsadi</div>
+                    <div class="goal-value" id="goalValue">0 kg</div>
+                    <div class="goal-sub" id="goalSub"></div>
+                </div>
+            </div>
+
+            <!-- Exercise Suggestions -->
+            <div class="exercise-section">
+                <div class="section-header">
+                    <div class="section-icon">🏋️</div>
+                    <h2>Tavsiya Etiladigan Mashqlar</h2>
+                    <p>Sizning BMI natijangizga mos mashqlar</p>
+                </div>
+                <div class="exercise-grid" id="exerciseGrid">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════ PROGRESS SECTION ══════════ -->
+        <section class="progress-section" id="progressSection">
+            <div class="section-header">
+                <div class="section-icon">📅</div>
+                <h2>O'lchovlar Tarixi</h2>
+                <p>Barcha o'lchovlaringiz saqlanadi</p>
+            </div>
+            <div class="progress-chart-wrap glass-card" id="progressChartWrap" style="display:none;">
+                <canvas id="progressChart"></canvas>
+            </div>
+            <div class="progress-table-wrap glass-card" id="progressTableWrap" style="display:none;">
+                <table class="progress-table">
+                    <thead>
+                        <tr>
+                            <th>📅 Sana</th>
+                            <th>📏 Bo'y</th>
+                            <th>⚖️ Vazn</th>
+                            <th>📊 BMI</th>
+                            <th>📋 Toifa</th>
+                            <th>🔥 Kaloriya</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody"></tbody>
+                </table>
+            </div>
+            <div class="progress-empty" id="progressEmpty">
+                <div class="progress-empty-icon">📭</div>
+                <p>Hali o'lchovlar yo'q. Hisoblash tugmasini bosing!</p>
+            </div>
+            <button class="clear-btn" id="clearBtn" style="display:none;">🗑️ Tarixni tozalash</button>
+        </section>
+
+        <!-- ══════════ FOOTER ══════════ -->
+        <footer class="footer">
+            <p>© 2026 Salomatlik Kalkulyatori · Barcha huquqlar himoyalangan</p>
+        </footer>
+    </div>
+
+    <!-- ══════════ Toast Notification ══════════ -->
+    <div class="toast" id="toast">
+        <span class="toast-icon" id="toastIcon">✅</span>
+        <span class="toast-msg" id="toastMsg"></span>
+    </div>
+
+    <!-- ══════════ Scroll to Top ══════════ -->
+    <button class="scroll-top" id="scrollTopBtn" title="Yuqoriga">⬆</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
